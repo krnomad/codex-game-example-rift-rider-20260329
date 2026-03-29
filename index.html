@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rift Rider</title>
+    <meta
+      name="description"
+      content="Ride a hovering skiff through a collapsing rift, thread gates, collect boost shards, and survive the minefield."
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body data-phase="start">
+    <main class="shell">
+      <section class="arena">
+        <canvas
+          id="game"
+          class="playfield"
+          width="1280"
+          height="720"
+          aria-label="Rift Rider playfield"
+        ></canvas>
+
+        <div class="hud" id="hud" aria-live="polite">
+          <div class="hud__cluster hud__cluster--left">
+            <div class="stat">
+              <span class="stat__label">Score</span>
+              <span class="stat__value" id="score-value">0</span>
+            </div>
+            <div class="stat">
+              <span class="stat__label">Gates</span>
+              <span class="stat__value" id="gate-value">0</span>
+            </div>
+            <div class="stat">
+              <span class="stat__label">Streak</span>
+              <span class="stat__value" id="streak-value">x1</span>
+            </div>
+          </div>
+
+          <div class="hud__cluster hud__cluster--center">
+            <div class="meter meter--progress">
+              <span class="meter__label">Rift Run</span>
+              <div class="meter__track">
+                <span class="meter__fill meter__fill--progress" id="progress-fill"></span>
+              </div>
+              <span class="meter__value" id="progress-value">0%</span>
+            </div>
+          </div>
+
+          <div class="hud__cluster hud__cluster--right">
+            <div class="meter">
+              <span class="meter__label">Hull</span>
+              <div class="meter__track">
+                <span class="meter__fill meter__fill--hull" id="hull-fill"></span>
+              </div>
+              <span class="meter__value" id="hull-value">100</span>
+            </div>
+            <div class="meter">
+              <span class="meter__label">Boost</span>
+              <div class="meter__track">
+                <span class="meter__fill meter__fill--boost" id="boost-fill"></span>
+              </div>
+              <span class="meter__value" id="boost-value">50</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+
+        <div class="touch-controls" id="touch-controls" aria-label="Touch controls">
+          <button class="touch-button touch-button--lift" type="button" data-action="up">Lift</button>
+          <button class="touch-button touch-button--drop" type="button" data-action="down">Dive</button>
+          <button class="touch-button touch-button--boost" type="button" data-action="boost">Boost</button>
+        </div>
+
+        <section class="overlay overlay--start" id="start-screen" aria-label="Start screen">
+          <div class="overlay__panel">
+            <p class="eyebrow">Arcade Rift Run</p>
+            <h1>Rift Rider</h1>
+            <p class="overlay__lede">
+              Ride the skiff through a collapsing corridor. Thread gates, harvest boost shards, and stay clear of mines
+              and crushing walls long enough to break out of the rift.
+            </p>
+            <div class="overlay__instructions">
+              <p><strong>Move:</strong> <kbd>W</kbd> <kbd>S</kbd> or <kbd>↑</kbd> <kbd>↓</kbd></p>
+              <p><strong>Boost:</strong> <kbd>Shift</kbd>, <kbd>Space</kbd>, or <kbd>X</kbd></p>
+              <p><strong>Start:</strong> <kbd>Enter</kbd></p>
+              <p><strong>Restart:</strong> <kbd>R</kbd></p>
+            </div>
+            <button class="primary-button" id="start-button" type="button">Ride the Rift</button>
+          </div>
+        </section>
+
+        <section class="overlay overlay--end hidden" id="end-screen" aria-label="End screen">
+          <div class="overlay__panel">
+            <p class="eyebrow" id="end-eyebrow">Run Complete</p>
+            <h2 id="end-title">You made it.</h2>
+            <p class="overlay__lede" id="end-summary"></p>
+            <div class="overlay__results">
+              <div>
+                <span class="result__label">Final score</span>
+                <span class="result__value" id="final-score">0</span>
+              </div>
+              <div>
+                <span class="result__label">Gates cleared</span>
+                <span class="result__value" id="final-gates">0</span>
+              </div>
+              <div>
+                <span class="result__label">Best streak</span>
+                <span class="result__value" id="final-streak">x1</span>
+              </div>
+            </div>
+            <button class="primary-button" id="restart-button" type="button">Ride Again</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
